@@ -1,0 +1,25 @@
+# WhisperX Isolated Environment Requirements
+# Python 3.10 compatible versions
+
+# Core PyTorch stack - specific versions that work well with WhisperX
+torch==2.0.1
+torchaudio==2.0.2
+
+# Install WhisperX without dependencies to avoid conflicts
+# whisperx (install separately with --no-deps)
+
+# Required dependencies for WhisperX (manually specified)
+faster-whisper==0.9.0
+transformers==4.35.2
+numpy==1.24.3
+librosa==0.10.1
+soundfile==0.12.1
+ffmpeg-python==0.2.0
+tqdm
+
+# Pyannote for diarization
+pyannote.audio==3.0.1
+pyannote.core==5.0.0
+
+# Additional utilities
+python-dotenv==1.0.0

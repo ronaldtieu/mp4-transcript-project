@@ -1,0 +1,172 @@
+#!/bin/bash
+#
+# Help CLI - Show usage guide for all transcription tools
+#
+
+# Colors for output
+GREEN='\033[0;32m'
+BLUE='\033[0;34m'
+CYAN='\033[0;36m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+cat << 'EOF'
+
+████████╗██████╗  █████╗ ███╗   ██╗███████╗ ██████╗██████╗ ██╗██████╗ ███████╗
+╚══██╔══╝██╔══██╗██╔══██╗████╗  ██║██╔════╝██╔════╝██╔══██╗██║██╔══██╗██╔════╝
+   ██║   ██████╔╝███████║██╔██╗ ██║███████╗██║     ██████╔╝██║██████╔╝█████╗
+   ██║   ██╔══██╗██╔══██║██║╚██╗██║╚════██║██║     ██╔══██╗██║██╔══██╗██╔══╝
+   ██║   ██║  ██║██║  ██║██║ ╚████║███████║╚██████╗██║  ██║██║██████╔╝███████╗
+   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝╚═════╝ ╚══════╝
+
+ █████╗ ██╗   ██╗██████╗ ██╗ ██████╗     ███████╗██╗██╗     ███████╗███████╗
+██╔══██╗██║   ██║██╔══██╗██║██╔═══██╗    ██╔════╝██║██║     ██╔════╝██╔════╝
+███████║██║   ██║██║  ██║██║██║   ██║    █████╗  ██║██║     █████╗  ███████╗
+██╔══██║██║   ██║██║  ██║██║██║   ██║    ██╔══╝  ██║██║     ██╔══╝  ╚════██║
+██║  ██║╚██████╔╝██████╔╝██║╚██████╔╝    ██║     ██║███████╗███████╗███████║
+╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚═╝ ╚═════╝     ╚═╝     ╚═╝╚══════╝╚══════╝╚══════╝
+
+EOF
+
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo -e "${CYAN}TRANSCRIPTION TOOLS - QUICK START GUIDE${NC}"
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo ""
+
+echo -e "${GREEN}📝 TRANSCRIBE${NC} - Convert video/audio to text with speaker detection"
+echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
+echo ""
+echo "  Basic usage:"
+echo "    bin/transcribe video.mp4"
+echo ""
+echo "  Auto mode (smart detection):"
+echo "    bin/transcribe video.mp4                    # Auto-selects best mode"
+echo ""
+echo "  Fast parallel processing (recommended for long videos):"
+echo "    bin/transcribe video.mp4 --mode parallel --chunks 12"
+echo "    bin/transcribe video.mp4 --chunks 14        # Auto-enables parallel mode"
+echo ""
+echo "  Accurate single-pass (recommended for short videos):"
+echo "    bin/transcribe video.mp4 --mode single"
+echo ""
+echo "  With speaker detection:"
+echo "    bin/transcribe video.mp4 --diarize"
+echo ""
+echo "  Quick transcription (no speaker detection):"
+echo "    bin/transcribe video.mp4 --no-diarize --chunks 12"
+echo ""
+echo "  Custom model and language:"
+echo "    bin/transcribe video.mp4 --model medium --language es"
+echo ""
+echo "  Full example:"
+echo "    bin/transcribe video.mp4 --chunks 12 --diarize --model medium -o output.json"
+echo ""
+echo "  Get help:"
+echo "    bin/transcribe --help"
+echo ""
+
+echo -e "${GREEN}📊 INFO${NC} - View transcript metadata and statistics"
+echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
+echo ""
+echo "  Show all information:"
+echo "    bin/info transcript.json"
+echo ""
+echo "  Show speaker breakdown:"
+echo "    bin/info transcript.json --speakers"
+echo ""
+echo "  Show segment statistics:"
+echo "    bin/info transcript.json --segments"
+echo ""
+echo "  Show text preview:"
+echo "    bin/info transcript.json --text"
+echo ""
+echo "  Get help:"
+echo "    bin/info --help"
+echo ""
+
+echo -e "${GREEN}⚖️  COMPARE${NC} - Compare two transcription files for accuracy"
+echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
+echo ""
+echo "  Basic comparison:"
+echo "    bin/compare reference.json test.json"
+echo ""
+echo "  Detailed accuracy analysis (WER, speaker accuracy):"
+echo "    bin/compare reference.json test.json --detailed"
+echo ""
+echo "  Save report to file:"
+echo "    bin/compare reference.json test.json --detailed -o report.json"
+echo ""
+echo "  Get help:"
+echo "    bin/compare --help"
+echo ""
+
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo -e "${YELLOW}💡 TIPS & RECOMMENDATIONS${NC}"
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo ""
+echo "  Speed vs Accuracy:"
+echo "    • Videos < 10 min:  Use single mode (most accurate)"
+echo "    • Videos > 10 min:  Use parallel with 12-14 chunks (good balance)"
+echo "    • Need speed:       Use --no-diarize --chunks 12 (fastest)"
+echo ""
+echo "  Speaker Detection:"
+echo "    • Requires HF_TOKEN environment variable"
+echo "    • Export with: export HF_TOKEN=\"your_token_here\""
+echo "    • Get token from: https://huggingface.co/settings/tokens"
+echo ""
+echo "  Model Selection:"
+echo "    • tiny:   Fastest, least accurate"
+echo "    • base:   Good balance (default)"
+echo "    • small:  Better accuracy"
+echo "    • medium: High accuracy, slower"
+echo "    • large:  Best accuracy, very slow"
+echo ""
+echo "  Optimal Settings (tested):"
+echo "    • 12 chunks: ~42 min for 1hr video, 14.69% WER"
+echo "    • 14 chunks: ~40 min for 1hr video, 15.44% WER"
+echo "    • Single:    ~78 min for 1hr video, best accuracy"
+echo ""
+
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo -e "${YELLOW}📁 OUTPUT FILES${NC}"
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo ""
+echo "  Default output locations:"
+echo "    • Single mode:    output/video_name.json"
+echo "    • Parallel mode:  output/parallelization/video_name_parallel_Nchunks.json"
+echo "    • Comparisons:    comparisons/comparison_report_timestamp.json"
+echo ""
+
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo -e "${YELLOW}🔧 COMMON WORKFLOWS${NC}"
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo ""
+echo "  1. Quick transcription:"
+echo "     bin/transcribe video.mp4"
+echo ""
+echo "  2. Fast processing for long video:"
+echo "     bin/transcribe video.mp4 --chunks 12 --diarize"
+echo ""
+echo "  3. View transcript details:"
+echo "     bin/info output/video.json"
+echo ""
+echo "  4. Compare two approaches:"
+echo "     bin/transcribe video.mp4 --mode single -o single.json"
+echo "     bin/transcribe video.mp4 --chunks 12 -o parallel.json"
+echo "     bin/compare single.json parallel.json --detailed"
+echo ""
+
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo -e "${YELLOW}❓ NEED MORE HELP?${NC}"
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo ""
+echo "  For detailed help on any command:"
+echo "    bin/transcribe --help"
+echo "    bin/compare --help"
+echo "    bin/info --help"
+echo ""
+echo "  Project location:"
+echo "    /Users/ronald/Documents/Projects/mp4_transcript_project"
+echo ""
+echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════════${NC}"
+echo ""
